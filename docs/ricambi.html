@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricambi — Paddock</title>
+<meta name="description" content="Cerca un pezzo e confronta i prezzi, spedizione compresa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stile.css">
+<style>
+  .intro{padding:52px 0 26px}
+  .intro h1{font-size:clamp(38px,6vw,72px);max-width:13ch;margin-top:14px}
+  .intro .testo-lungo{margin-top:16px}
+
+  /* ── BARRA DI RICERCA ───────────────────────────────────────── */
+  .cerca{display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    padding:24px 0;border-top:var(--bordo);border-bottom:var(--bordo)}
+  .cerca input[type=search]{flex:1 1 320px;min-width:0;
+    font-family:var(--body);font-size:17px;color:var(--cemento);
+    background:var(--carbonio);border:var(--bordo);padding:15px 16px;
+    border-radius:0}
+  .cerca input[type=search]::placeholder{color:var(--cemento-basso)}
+  .chip{font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;padding:13px 15px;border:var(--bordo);
+    background:transparent;cursor:pointer;color:var(--cemento-basso);
+    transition:.16s}
+  .chip:hover{color:var(--cemento)}
+  .chip[aria-pressed=true]{background:var(--cemento);color:var(--asfalto);
+    border-color:var(--cemento)}
+
+  .suggerimenti{display:flex;gap:7px;flex-wrap:wrap;padding:18px 0 0;
+    align-items:center}
+  .suggerimenti span{font-family:var(--mono);font-size:10px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--cemento-basso);
+    margin-right:4px}
+  .suggerimenti button{font-family:var(--body);font-size:13px;
+    background:none;border:var(--bordo);color:var(--cemento-basso);
+    padding:7px 12px;cursor:pointer;transition:.16s}
+  .suggerimenti button:hover{color:var(--cemento);border-color:var(--cemento)}
+
+  .stato-ricerca{font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--cemento-basso);padding:20px 0 0}
+
+  /* ── TORRE DEI PREZZI ───────────────────────────────────────── */
+  /* Stessa logica del calendario: una riga per risultato, la prima e'
+     la piu' economica. P1 e' il prezzo piu' basso, spedizione compresa. */
+  .intestazione{display:grid;
+    grid-template-columns:46px 72px 1fr 150px 120px 132px;gap:16px;
+    padding:22px 0 11px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--cemento-basso);
+    border-bottom:1px solid var(--cemento)}
+  .riga{display:grid;grid-template-columns:46px 72px 1fr 150px 120px 132px;
+    gap:16px;align-items:center;padding:16px 0;border-bottom:var(--bordo);
+    position:relative;transition:background .16s;text-decoration:none;
+    color:inherit}
+  .riga::before{content:"";position:absolute;left:-28px;top:0;bottom:0;
+    width:3px;background:var(--cordolo);opacity:0;transition:opacity .16s}
+  .riga:hover{background:var(--carbonio)}
+  .riga:hover::before{opacity:1}
+
+  .posizione{font-family:var(--mono);font-size:13px;color:var(--cemento-basso)}
+  .riga:first-of-type .posizione{color:var(--bandiera);font-weight:600}
+  .foto{width:72px;height:72px;object-fit:cover;background:var(--carbonio);
+    display:block}
+  .foto.vuota{display:grid;place-items:center;font-family:var(--mono);
+    font-size:9px;color:var(--cemento-basso)}
+  .titolo{font-size:15px;line-height:1.35;font-weight:500}
+  .sotto{font-family:var(--mono);font-size:11px;color:var(--cemento-basso);
+    margin-top:5px}
+  .sped{font-family:var(--mono);font-size:12px;color:var(--cemento-basso);
+    line-height:1.5}
+  .sped b{color:var(--cemento);font-weight:600}
+  .sped .ignota{color:var(--bandiera)}
+  .consegna{font-family:var(--mono);font-size:12px;color:var(--cemento-basso)}
+  .totale{font-family:var(--mono);font-size:19px;font-weight:600;
+    text-align:right}
+  .totale small{display:block;font-size:10px;font-weight:400;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--cemento-basso);
+    margin-top:4px}
+
+  /* ── STATI ──────────────────────────────────────────────────── */
+  .messaggio{padding:72px 0;text-align:center}
+  .messaggio b{display:block;font-family:var(--display);font-weight:700;
+    font-size:26px;text-transform:uppercase;margin-bottom:12px}
+  .messaggio p{color:var(--cemento-basso);max-width:58ch;margin:0 auto;
+    font-size:15px;line-height:1.7}
+  .messaggio code{font-family:var(--mono);font-size:13px;color:var(--bandiera)}
+  .messaggio.errore b{color:var(--cordolo)}
+  .dettaglio-errore{margin-top:18px;font-family:var(--mono);font-size:11px;
+    color:var(--cemento-basso);background:var(--carbonio);border:var(--bordo);
+    padding:14px;text-align:left;max-width:70ch;margin-left:auto;
+    margin-right:auto;white-space:pre-wrap;word-break:break-word;
+    line-height:1.6}
+
+  .nota-fondo{margin-top:40px;padding:20px 22px;border:var(--bordo);
+    background:var(--carbonio);font-family:var(--mono);font-size:12px;
+    line-height:1.8;color:var(--cemento-basso);max-width:74ch}
+  .nota-fondo b{color:var(--bandiera)}
+
+  @media (max-width:900px){
+    .intestazione{display:none}
+    .riga{grid-template-columns:62px 1fr auto;
+      grid-template-areas:"foto titolo totale" "foto sped totale"
+                          "foto consegna totale";
+      gap:6px 14px;align-items:start}
+    .posizione{display:none}
+    .foto{grid-area:foto;width:62px;height:62px}
+    .titolo{grid-area:titolo} .sped{grid-area:sped}
+    .consegna{grid-area:consegna}
+    .totale{grid-area:totale;align-self:center}
+    .riga::before{left:-18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="testata">
+  <div class="wrap testata-riga">
+    <a class="marchio" href="index.html"><span class="tacca"></span><b>Paddock</b></a>
+    <nav class="navigazione">
+      <a href="index.html">Home</a>
+      <a href="calendario.html">Calendario</a>
+      <a href="servizi.html">Servizi</a>
+      <a href="ricambi.html" aria-current="page">Ricambi</a>
+    </nav>
+  </div>
+</header>
+<div class="settori"><span></span><span></span><span></span><span class="acceso"></span></div>
+
+<main class="wrap">
+
+  <section class="intro">
+    <div class="occhiello">Confronto prezzi</div>
+    <h1>Cerca il pezzo,<br>paga il meno possibile.</h1>
+    <p class="testo-lungo">
+      Un pezzo, tutti i venditori, ordinati dal più economico —
+      con la spedizione già contata dentro.
+    </p>
+  </section>
+
+  <form class="cerca" id="modulo">
+    <input type="search" id="q" required
+           placeholder="pedane arretrate CBR600RR, cupolino doppia bolla, leva freno..."
+           autocomplete="off">
+    <button type="button" class="chip" id="solo-nuovo" aria-pressed="false">Solo nuovo</button>
+    <button type="submit" class="bottone pieno">Cerca</button>
+  </form>
+
+  <div class="suggerimenti">
+    <span>Prova con</span>
+    <button type="button" data-q="cupolino doppia bolla CBR 600 RR">cupolino doppia bolla</button>
+    <button type="button" data-q="pedane arretrate CBR 600 RR">pedane arretrate</button>
+    <button type="button" data-q="leva freno racing pieghevole">leva freno racing</button>
+    <button type="button" data-q="carena vetroresina pista">carena vetroresina</button>
+    <button type="button" data-q="termocoperte moto 17">termocoperte</button>
+  </div>
+
+  <div class="stato-ricerca" id="stato"></div>
+  <div id="risultati"></div>
+
+  <div class="nota-fondo">
+    <b>Come leggere i prezzi.</b><br>
+    L'ordine è sul <b>totale che paghi</b>: prezzo del pezzo più spedizione.
+    Un pezzo da 80 € con 15 € di spedizione sta sotto a uno da 90 € spedito
+    gratis — ed è giusto così.<br><br>
+    Quando il venditore non pubblica il costo di spedizione, qui compare
+    <b>da verificare</b> e il confronto usa solo il prezzo del pezzo: una
+    spedizione sconosciuta non è una spedizione gratis, e non la diamo per
+    tale.
+  </div>
+
+</main>
+
+<footer class="piede">
+  <div class="wrap piede-riga">
+    <div class="piede-firma">
+      <span class="by">by</span>
+      <img src="logo-nanni36.png" alt="Nanni36">
+    </div>
+    <p class="piede-note">
+      I risultati arrivano da eBay in tempo reale. Prezzi e disponibilità
+      cambiano: controlla sempre sulla pagina del venditore prima di comprare.
+    </p>
+  </div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const risultati = $("#risultati");
+const stato = $("#stato");
+let soloNuovo = false;
+let richiestaInCorso = false;
+
+const CONDIZIONI = {
+  NEW: "Nuovo", LIKE_NEW: "Come nuovo", NEW_OTHER: "Nuovo (altro)",
+  USED: "Usato", VERY_GOOD: "Ottimo", GOOD: "Buono",
+  ACCEPTABLE: "Accettabile", FOR_PARTS_OR_NOT_WORKING: "Per ricambi",
+};
+
+function euro(n){
+  return new Intl.NumberFormat("it-IT",
+    {style:"currency",currency:"EUR",maximumFractionDigits:2}).format(n);
+}
+
+function dataBreve(iso){
+  if (!iso) return null;
+  const d = new Date(iso + "T12:00:00");
+  if (isNaN(d)) return null;
+  return d.toLocaleDateString("it-IT", {day:"2-digit", month:"short"});
+}
+
+function messaggio(titolo, testo, dettaglio, errore){
+  risultati.innerHTML = "";
+  const box = document.createElement("div");
+  box.className = "messaggio" + (errore ? " errore" : "");
+
+  const t = document.createElement("b"); t.textContent = titolo;
+  const p = document.createElement("p"); p.innerHTML = testo;
+  box.append(t, p);
+
+  if (dettaglio){
+    const d = document.createElement("div");
+    d.className = "dettaglio-errore";
+    d.textContent = dettaglio;        // testo grezzo da eBay: mai come HTML
+    box.append(d);
+  }
+  risultati.append(box);
+}
+
+function disegna(dati){
+  risultati.innerHTML = "";
+  if (!dati.risultati.length){
+    messaggio("Nessun risultato",
+      "Prova con parole diverse: spesso basta togliere il modello della moto, " +
+      "o scriverlo come lo scrive il venditore.");
+    return;
+  }
+
+  const intestazione = document.createElement("div");
+  intestazione.className = "intestazione";
+  ["Pos","","Pezzo","Spedizione","Consegna","Totale"].forEach(v => {
+    const c = document.createElement("div"); c.textContent = v;
+    intestazione.append(c);
+  });
+  risultati.append(intestazione);
+
+  dati.risultati.forEach((r, i) => {
+    const riga = document.createElement("a");
+    riga.className = "riga";
+    riga.href = r.url || "#";
+    riga.target = "_blank";
+    riga.rel = "noopener";
+
+    const pos = document.createElement("div");
+    pos.className = "posizione";
+    pos.textContent = "P" + (i + 1);
+
+    let foto;
+    if (r.immagine){
+      foto = document.createElement("img");
+      foto.className = "foto"; foto.src = r.immagine;
+      foto.alt = ""; foto.loading = "lazy";
+    } else {
+      foto = document.createElement("div");
+      foto.className = "foto vuota"; foto.textContent = "—";
+    }
+
+    const centro = document.createElement("div");
+    const tit = document.createElement("div");
+    tit.className = "titolo"; tit.textContent = r.titolo;
+    const sotto = document.createElement("div");
+    sotto.className = "sotto";
+    sotto.textContent = [
+      CONDIZIONI[r.condizione] || r.condizione,
+      r.venditore,
+      r.paese && r.paese !== "IT" ? "dall'estero (" + r.paese + ")" : null,
+    ].filter(Boolean).join(" · ");
+    centro.append(tit, sotto);
+
+    const sped = document.createElement("div");
+    sped.className = "sped";
+    if (r.spedizione_nota){
+      sped.innerHTML = '<span class="ignota">da verificare</span>';
+    } else if (r.spedizione === 0){
+      sped.innerHTML = "<b>gratis</b>";
+    } else {
+      sped.innerHTML = "<b>" + euro(r.spedizione) + "</b>";
+    }
+
+    const consegna = document.createElement("div");
+    consegna.className = "consegna";
+    const quando = dataBreve(r.consegna);
+    consegna.textContent = quando ? "entro il " + quando : "—";
+
+    const totale = document.createElement("div");
+    totale.className = "totale";
+    const valore = document.createElement("span");
+    valore.textContent = euro(r.totale);
+    const etichetta = document.createElement("small");
+    etichetta.textContent = r.spedizione_nota ? "senza spedizione" : "tutto compreso";
+    totale.append(valore, etichetta);
+
+    riga.append(pos, foto, centro, sped, consegna, totale);
+    risultati.append(riga);
+  });
+}
+
+async function esegui(testo){
+  if (richiestaInCorso) return;
+  richiestaInCorso = true;
+  stato.textContent = "Cerco su eBay…";
+  risultati.innerHTML = "";
+
+  try{
+    const url = "/api/cerca?q=" + encodeURIComponent(testo) +
+                (soloNuovo ? "&nuovo=1" : "");
+    const r = await fetch(url);
+    const dati = await r.json();
+
+    if (!r.ok || dati.errore){
+      stato.textContent = "";
+      messaggio("Ricerca non riuscita", dati.errore || "Errore sconosciuto.",
+                dati.dettaglio, true);
+      return;
+    }
+
+    stato.textContent = dati.totale + " risultati · dal più economico";
+    disegna(dati);
+  }catch(err){
+    stato.textContent = "";
+    messaggio("Il programma non risponde",
+      "La pagina parla con <code>ricambi.py</code> sul tuo computer. " +
+      "Se hai chiuso quella finestra del Terminale, rilancialo.",
+      String(err), true);
+  }finally{
+    richiestaInCorso = false;
+  }
+}
+
+$("#modulo").addEventListener("submit", e => {
+  e.preventDefault();
+  const testo = $("#q").value.trim();
+  if (testo) esegui(testo);
+});
+
+$("#solo-nuovo").onclick = () => {
+  soloNuovo = !soloNuovo;
+  $("#solo-nuovo").setAttribute("aria-pressed", String(soloNuovo));
+  const testo = $("#q").value.trim();
+  if (testo) esegui(testo);
+};
+
+document.querySelectorAll("[data-q]").forEach(b => {
+  b.onclick = () => { $("#q").value = b.dataset.q; esegui(b.dataset.q); };
+});
+
+messaggio("Cosa stai cercando?",
+  "Scrivi il pezzo nella barra qui sopra. Cerca su eBay, dove vendono " +
+  "anche i negozi di ricambi veri — <b>WRS</b> compresa, con il suo " +
+  "negozio ufficiale.");
+$("#q").focus();
+</script>
+</body>
+</html>

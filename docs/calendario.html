@@ -9,6 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stile.css">
 <style>
+  .intro-calendario{padding:52px 0 30px}
+  .intro-calendario h1{font-size:clamp(38px,6vw,72px);max-width:14ch;margin-top:14px}
+  .intro-calendario .testo-lungo{margin-top:16px}
 
   .comandi{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;
     padding:22px 0;border-top:var(--bordo);border-bottom:var(--bordo)}
@@ -71,16 +74,6 @@
   .mese{font-family:var(--mono);font-size:10px;letter-spacing:.2em;
     text-transform:uppercase;color:var(--cemento-basso);padding:34px 0 10px;
     border-bottom:var(--bordo)}
-
-  .eroe-calendario{position:relative;min-height:min(46vh,380px);display:flex;
-    align-items:flex-end;overflow:hidden;border-bottom:var(--bordo)}
-  .eroe-calendario .eroe-foto{position:absolute;inset:0;
-    background:var(--asfalto) url('sfondo-secondario.jpg') center 45% / cover no-repeat}
-  .eroe-calendario .eroe-velo{position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(21,24,28,.45) 0%,rgba(21,24,28,.6) 45%,var(--asfalto) 100%)}
-  .eroe-calendario .eroe-contenuto{position:relative;padding:0 0 40px;width:100%}
-  .eroe-calendario h1{font-size:clamp(34px,5.5vw,64px);max-width:14ch;margin-top:14px}
-  .eroe-calendario .testo-lungo{margin-top:14px;color:rgba(232,233,230,.82)}
 
   .vuoto{padding:80px 0;text-align:center}
   .vuoto b{display:block;font-family:var(--display);font-weight:700;font-size:26px;
@@ -157,24 +150,19 @@
       <a href="index.html">Home</a>
       <a href="calendario.html" aria-current="page">Calendario</a>
       <a href="servizi.html">Servizi</a>
-      <a href="mercatino.html">Mercatino</a>
+      <a href="ricambi.html">Ricambi</a>
     </nav>
   </div>
 </header>
-<div class="settori"><span></span><span class="acceso"></span><span></span></div>
-
-<section class="eroe-calendario">
-  <div class="eroe-foto"></div>
-  <div class="eroe-velo"></div>
-  <div class="wrap eroe-contenuto">
-    <div class="occhiello">Calendario</div>
-    <h1>Tutte le date,<br>un elenco solo.</h1>
-    <p class="testo-lungo">Clicca una data per vedere prezzo, disponibilità e come prenotare.</p>
-  </div>
-</section>
+<div class="settori"><span></span><span class="acceso"></span><span></span><span></span></div>
 
 <main class="wrap">
 
+  <section class="intro-calendario">
+    <div class="occhiello">Calendario</div>
+    <h1>Tutte le date,<br>un elenco solo.</h1>
+    <p class="testo-lungo">Clicca una data per vedere prezzo, disponibilità e come prenotare.</p>
+  </section>
 
 <section class="comandi">
     <div class="campo">
@@ -198,12 +186,8 @@
       </select>
     </div>
     <div class="campo">
-      <label for="f-paese">Nazione</label>
-      <select id="f-paese"><option value="">Tutte</option></select>
-    </div>
-    <div class="campo">
-      <label>Giorni della settimana</label>
-      <div class="gruppi" id="f-giorni"></div>
+      <label>Livello</label>
+      <div class="gruppi" id="f-livelli"></div>
     </div>
     <button class="azzera" id="azzera">Azzera filtri</button>
   </section>
@@ -225,6 +209,16 @@
   </div>
 </div>
 
+<footer>
+  <div class="wrap">
+    <p class="nota">
+      <b>Nota tecnica.</b> Questo è il prototipo funzionante dell'interfaccia.
+      I dati sono dimostrativi e servono solo a far vedere il prodotto:
+      vanno sostituiti con eventi reali, raccolti dai siti degli organizzatori.
+      Il passo successivo è il collegamento con i calendari veri e il modulo di prenotazione.
+    </p>
+  </div>
+</footer>
 
 <footer class="piede">
   <div class="wrap piede-riga">
@@ -241,18 +235,38 @@
 
 <script>
 
-// Nessun dato finto: se eventi.json non si carica la pagina lo dice
-// apertamente, invece di mostrare un calendario inventato che sembra vero.
-let EVENTI = [];
-let datiCaricati = false;
+let EVENTI = [
+  {circuito:"Misano World Circuit", paese:"IT", data:"2026-09-04", org:"Trackday Italia", prezzo:250, posti:14, tot:60, livelli:["Avanzato","Intermedio"]},
+  {circuito:"Autodromo di Magione", paese:"IT", data:"2026-09-06", org:"Umbria Motor Events", prezzo:130, posti:31, tot:45, livelli:["Base","Intermedio"]},
+  {circuito:"Mugello Circuit", paese:"IT", data:"2026-09-11", org:"Toscana Racing", prezzo:320, posti:3, tot:55, livelli:["Avanzato"]},
+  {circuito:"Cremona Circuit", paese:"IT", data:"2026-09-14", org:"Nord Trackdays", prezzo:145, posti:22, tot:50, livelli:["Base","Intermedio"]},
+  {circuito:"Automotodrom Grobnik", paese:"HR", data:"2026-09-18", org:"Adriatic Track", prezzo:180, posti:26, tot:60, livelli:["Intermedio","Avanzato"]},
+  {circuito:"Autodromo di Franciacorta", paese:"IT", data:"2026-09-21", org:"Nord Trackdays", prezzo:120, posti:38, tot:48, livelli:["Base"]},
+  {circuito:"Autodromo di Vallelunga", paese:"IT", data:"2026-09-25", org:"Lazio Track Events", prezzo:210, posti:11, tot:55, livelli:["Intermedio","Avanzato"]},
+  {circuito:"Misano World Circuit", paese:"IT", data:"2026-09-29", org:"Riviera Trackdays", prezzo:265, posti:0, tot:60, livelli:["Avanzato"]},
+  {circuito:"Autodromo di Adria", paese:"IT", data:"2026-10-02", org:"Delta Racing Days", prezzo:135, posti:29, tot:45, livelli:["Base","Intermedio"]},
+  {circuito:"Autodromo di Varano", paese:"IT", data:"2026-10-05", org:"Emilia Track", prezzo:125, posti:19, tot:40, livelli:["Base"]},
+  {circuito:"Red Bull Ring", paese:"AT", data:"2026-10-09", org:"Alpen Trackdays", prezzo:390, posti:8, tot:70, livelli:["Avanzato"]},
+  {circuito:"Autodrom Most", paese:"CZ", data:"2026-10-12", org:"Bohemia Track", prezzo:160, posti:34, tot:65, livelli:["Intermedio"]},
+  {circuito:"Autodromo di Magione", paese:"IT", data:"2026-10-16", org:"Trackday Italia", prezzo:135, posti:25, tot:45, livelli:["Base","Intermedio","Avanzato"]},
+  {circuito:"Mugello Circuit", paese:"IT", data:"2026-10-20", org:"Toscana Racing", prezzo:340, posti:6, tot:55, livelli:["Avanzato"]},
+  {circuito:"Automotodrom Grobnik", paese:"HR", data:"2026-10-24", org:"Adriatic Track", prezzo:175, posti:41, tot:60, livelli:["Base","Intermedio"]},
+  {circuito:"Cremona Circuit", paese:"IT", data:"2026-10-28", org:"Nord Trackdays", prezzo:150, posti:2, tot:50, livelli:["Intermedio"]},
+  {circuito:"Circuit de Barcelona", paese:"ES", data:"2026-11-04", org:"Iberia Trackdays", prezzo:295, posti:23, tot:80, livelli:["Intermedio","Avanzato"]},
+  {circuito:"Autodromo di Vallelunga", paese:"IT", data:"2026-11-08", org:"Lazio Track Events", prezzo:195, posti:17, tot:55, livelli:["Base","Intermedio"]},
+  {circuito:"Circuito de Almería", paese:"ES", data:"2026-11-14", org:"Sur Racing", prezzo:165, posti:36, tot:50, livelli:["Base","Intermedio"]},
+  {circuito:"Misano World Circuit", paese:"IT", data:"2026-11-18", org:"Riviera Trackdays", prezzo:240, posti:9, tot:60, livelli:["Avanzato"]},
+  {circuito:"Circuito de Jerez", paese:"ES", data:"2026-11-22", org:"Sur Racing", prezzo:230, posti:44, tot:75, livelli:["Intermedio","Avanzato"]},
+  {circuito:"Autodromo di Adria", paese:"IT", data:"2026-11-27", org:"Delta Racing Days", prezzo:115, posti:33, tot:45, livelli:["Base"]},
+  {circuito:"Circuito de Almería", paese:"ES", data:"2026-12-05", org:"Iberia Trackdays", prezzo:180, posti:28, tot:50, livelli:["Intermedio"]},
+  {circuito:"Circuito de Jerez", paese:"ES", data:"2026-12-12", org:"Sur Racing", prezzo:245, posti:52, tot:75, livelli:["Base","Intermedio","Avanzato"]},
+];
 
 const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno",
   "luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const GIORNI = ["dom","lun","mar","mer","gio","ven","sab"];
 const GIORNI_INTERI = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
-const NOMI_PAESE = {IT:"Italia", ES:"Spagna", FR:"Francia", DE:"Germania",
-  AT:"Austria", HR:"Croazia", CZ:"Rep. Ceca", SK:"Slovacchia", HU:"Ungheria",
-  PT:"Portogallo", SI:"Slovenia", CH:"Svizzera", BE:"Belgio", NL:"Paesi Bassi"};
+const LIVELLI = ["Base","Intermedio","Avanzato"];
 
 // contatti e prezzi box per organizzatore, caricati da organizzatori.json
 // (vuoto finche' i dati veri non arrivano: la demo non mostra dettagli
@@ -273,7 +287,7 @@ function bandieraPaese(codice){
     .join("");
 }
 
-const stato = {cerca:"", circuito:"", mese:"", paese:"", giorni:new Set(), ordine:"data"};
+const stato = {cerca:"", circuito:"", mese:"", ordine:"data", livelli:new Set()};
 
 const $ = s => document.querySelector(s);
 const lista = $("#lista");
@@ -292,42 +306,30 @@ $("#f-mese").innerHTML = '<option value="">Tutti</option>';
   o.textContent = MESI[+ms-1][0].toUpperCase()+MESI[+ms-1].slice(1)+" "+a;
   $("#f-mese").appendChild(o);
 });
-// le nazioni presenti nel calendario, con bandierina e nome per esteso
-$("#f-paese").innerHTML = '<option value="">Tutte</option>';
-[...new Set(EVENTI.map(e=>e.paese))].filter(Boolean).sort().forEach(p=>{
-  const o=document.createElement("option"); o.value=p;
-  o.textContent = bandieraPaese(p) + "  " + (NOMI_PAESE[p] || p);
-  $("#f-paese").appendChild(o);
-});
 }
 costruisciFiltri();
 
-/* --- eventi interfaccia --- */
-// un pulsante per giorno della settimana: se ne possono accendere piu'
-// di uno, e valgono in OR (sabato + domenica = tutti i weekend)
-GIORNI.forEach((sigla, indice) => {
-  const b = document.createElement("button");
-  b.className = "chip"; b.type = "button"; b.textContent = sigla;
-  b.setAttribute("aria-pressed", "false");
-  b.onclick = () => {
-    if (stato.giorni.has(indice)) { stato.giorni.delete(indice); b.setAttribute("aria-pressed","false"); }
-    else { stato.giorni.add(indice); b.setAttribute("aria-pressed","true"); }
+LIVELLI.forEach(l=>{
+  const b=document.createElement("button");
+  b.className="chip"; b.type="button"; b.textContent=l;
+  b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{
+    if(stato.livelli.has(l)){stato.livelli.delete(l);b.setAttribute("aria-pressed","false");}
+    else{stato.livelli.add(l);b.setAttribute("aria-pressed","true");}
     disegna();
   };
-  $("#f-giorni").appendChild(b);
+  $("#f-livelli").appendChild(b);
 });
 
+/* --- eventi interfaccia --- */
 $("#f-cerca").oninput = e => {stato.cerca=e.target.value.toLowerCase(); disegna();};
 $("#f-circuito").onchange = e => {stato.circuito=e.target.value; disegna();};
 $("#f-mese").onchange = e => {stato.mese=e.target.value; disegna();};
-$("#f-paese").onchange = e => {stato.paese=e.target.value; disegna();};
 $("#f-ordine").onchange = e => {stato.ordine=e.target.value; disegna();};
 $("#azzera").onclick = () => {
-  stato.cerca=""; stato.circuito=""; stato.mese=""; stato.paese="";
-  stato.ordine="data"; stato.giorni.clear();
-  document.querySelectorAll("#f-giorni .chip").forEach(c=>c.setAttribute("aria-pressed","false"));
-  $("#f-cerca").value=""; $("#f-circuito").value=""; $("#f-mese").value="";
-  $("#f-paese").value=""; $("#f-ordine").value="data";
+  stato.cerca=""; stato.circuito=""; stato.mese=""; stato.ordine="data"; stato.livelli.clear();
+  $("#f-cerca").value=""; $("#f-circuito").value=""; $("#f-mese").value=""; $("#f-ordine").value="data";
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
   disegna();
 };
 
@@ -335,16 +337,7 @@ function filtra(){
   return EVENTI.filter(e=>{
     if(stato.circuito && e.circuito!==stato.circuito) return false;
     if(stato.mese && !e.data.startsWith(stato.mese)) return false;
-    if(stato.paese && e.paese!==stato.paese) return false;
-    if(stato.giorni.size){
-      const inizio = new Date(e.data+"T12:00:00");
-      const fine = e.dataFine ? new Date(e.dataFine+"T12:00:00") : inizio;
-      let combacia = false;
-      for (let c = new Date(inizio); c <= fine && !combacia; c.setDate(c.getDate()+1)){
-        if (stato.giorni.has(c.getDay())) combacia = true;
-      }
-      if (!combacia) return false;
-    }
+    if(stato.livelli.size && ![...stato.livelli].some(l=>e.livelli.includes(l))) return false;
     if(stato.cerca){
       const testo = (e.circuito+" "+e.org).toLowerCase();
       if(!testo.includes(stato.cerca)) return false;
@@ -404,15 +397,8 @@ function disegna(){
   lista.innerHTML = "";
 
   if(!dati.length){
-    lista.innerHTML = !datiCaricati
-      ? `<div class="vuoto"><b>Calendario non caricato</b>
-          <p>Non riesco a leggere il file delle date (eventi.json).
-             Lancia AGGIORNA.command e ricarica la pagina.</p></div>`
-      : EVENTI.length
-        ? `<div class="vuoto"><b>Nessuna data con questi filtri</b>
-            <p>Allarga i filtri o azzerali per rivedere tutto il calendario.</p></div>`
-        : `<div class="vuoto"><b>Nessuna data in calendario</b>
-            <p>Lancia AGGIORNA.command per raccogliere le date.</p></div>`;
+    lista.innerHTML = `<div class="vuoto"><b>Nessuna data trovata</b>
+      <p>Allarga i filtri o azzerali per rivedere tutto il calendario.</p></div>`;
   }
 
   dati.forEach((e,i)=>{
@@ -439,9 +425,15 @@ function disegna(){
     const badgeRiga = e.giorni > 1 ? `<span class="badge-giorni">${e.giorni}gg</span>` : "";
 
     const giorniElenco = elencoGiorniEvento(e);
+    // Il mese si scrive sul primo giorno e ogni volta che cambia: cosi'
+    // un pacchetto non resta mai con soli numeri ("ven 04 / sab 05"),
+    // e un evento a cavallo di due mesi li mostra entrambi.
     const cellaData = giorniElenco
-      ? `<div class="data-multi">${giorniElenco.map(g =>
-          `<span>${GIORNI[g.getDay()]} ${String(g.getDate()).padStart(2,"0")}</span>`).join("")}</div>`
+      ? `<div class="data-multi">${giorniElenco.map((g, i) => {
+          const cambiaMese = i === 0 || g.getMonth() !== giorniElenco[i-1].getMonth();
+          const mese = cambiaMese ? " " + MESI[g.getMonth()].slice(0,3) : "";
+          return `<span>${GIORNI[g.getDay()]} ${String(g.getDate()).padStart(2,"0")}${mese}</span>`;
+        }).join("")}</div>`
       : `${d.breve}<small>${d.lunga}</small>`;
 
     const riga = document.createElement("div");
@@ -463,9 +455,9 @@ function disegna(){
     lista.appendChild(riga);
   });
 
-  // questi contatori esistono solo su alcune pagine: se non ci sono si
-  // salta, invece di far fallire tutto il disegno della lista
-  const scrivi = (sel, valore) => { const n = $(sel); if (n) n.textContent = valore; };
+  // Questi contatori vivono sulla home, non su questa pagina: se non ci
+  // sono si salta, invece di bloccare tutto il disegno della lista.
+  const scrivi = (sel, valore) => { const nodo = $(sel); if (nodo) nodo.textContent = valore; };
   scrivi("#conteggio", dati.length + " date visibili");
   scrivi("#c-eventi", dati.length);
   scrivi("#c-circuiti", new Set(dati.map(e=>e.circuito)).size);
@@ -535,48 +527,42 @@ function apriDettaglio(e){
     </div>` : "";
 
   // -- come prenotare --
-  // I contatti compaiono SEMPRE quando ci sono, anche se l'organizzatore
-  // vende online: molti preferiscono comunque scrivere per chiedere
-  // gruppo, box o disponibilita' prima di pagare.
   const azioni = [];
 
+  // il link diretto a QUESTA data conta sempre, che si paghi online o no:
+  // e' comunque la pagina piu' precisa da guardare per quella giornata
   if (e.url){
     const testoLink = org.pagamento_online === true
-      ? "Vai alla pagina e prenota"
+      ? "Vai al sito e paga con carta"
       : "Vedi la pagina di questo evento";
-    azioni.push(`<a class="dett-btn primaria" href="${e.url}" target="_blank" rel="noopener">${testoLink}</a>`);
+    const classe = org.pagamento_online === true ? "primaria" : "secondaria";
+    azioni.push(`<a class="dett-btn ${classe}" href="${e.url}" target="_blank" rel="noopener">${testoLink}</a>`);
   }
 
-  if (org.email){
-    const oggetto = encodeURIComponent(
-      `Richiesta info track day ${e.circuito} — ${dataTesto}`);
-    const corpo = encodeURIComponent(
-      `Buongiorno,\n\n` +
-      `vorrei informazioni sulla giornata in pista del ${dataTesto} a ${e.circuito}` +
-      (e.org ? ` organizzata da ${e.org}` : "") + `.\n\n` +
-      `In particolare mi interessa sapere:\n` +
-      `- se ci sono ancora posti disponibili\n` +
-      `- come sono divisi i gruppi e i turni\n` +
-      `- costo e disponibilita' del box\n` +
-      `- come procedere con l'iscrizione\n\n` +
-      `Grazie mille,\n`);
-    azioni.push(
-      `<a class="dett-btn secondaria" href="mailto:${org.email}?subject=${oggetto}&body=${corpo}">Mail già pronta</a>`);
-  }
-
-  if (org.whatsapp){
-    const numero = org.whatsapp.replace(/[^\d]/g,"");
-    const testo = encodeURIComponent(
-      `Buongiorno, vorrei informazioni sulla giornata del ${dataTesto} a ${e.circuito}. ` +
-      `Ci sono ancora posti? Grazie!`);
-    azioni.push(
-      `<a class="dett-btn secondaria" href="https://wa.me/${numero}?text=${testo}" target="_blank" rel="noopener">WhatsApp già pronto</a>`);
-  }
-
-  if (org.telefono_prenotazioni){
-    azioni.push(`<div class="dett-box-riga"><span>Telefono prenotazioni</span><b>${org.telefono_prenotazioni}</b></div>`);
-    if (org.telefono_prenotazioni_orario){
-      azioni.push(`<div class="dett-nota">${org.telefono_prenotazioni_orario}</div>`);
+  if (org.pagamento_online !== true){
+    if (org.email){
+      const oggetto = encodeURIComponent(`Richiesta info track day ${e.circuito} del ${d.getDate()} ${MESI[d.getMonth()]}`);
+      const corpo = encodeURIComponent(
+        `Buongiorno,\n\nvorrei avere informazioni per il track day del ${dataTesto} a ${e.circuito}.\n\nGrazie mille`
+      );
+      azioni.push(
+        `<a class="dett-btn primaria" href="mailto:${org.email}?subject=${oggetto}&body=${corpo}">Scrivi una mail (gia' pronta)</a>`
+      );
+    }
+    if (org.whatsapp){
+      const numero = org.whatsapp.replace(/[^\d]/g,"");
+      const testo = encodeURIComponent(
+        `Buongiorno, vorrei avere informazioni per il track day del ${dataTesto} a ${e.circuito}. Grazie!`
+      );
+      azioni.push(
+        `<a class="dett-btn secondaria" href="https://wa.me/${numero}?text=${testo}" target="_blank" rel="noopener">Scrivi su WhatsApp</a>`
+      );
+    }
+    if (org.telefono_prenotazioni){
+      azioni.push(`<div class="dett-box-riga"><span>Telefono prenotazioni</span><b>${org.telefono_prenotazioni}</b></div>`);
+      if (org.telefono_prenotazioni_orario){
+        azioni.push(`<div class="dett-nota">${org.telefono_prenotazioni_orario}</div>`);
+      }
     }
   }
   if (org.sito && org.sito !== e.url){
@@ -634,8 +620,10 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape") chiudiDett
 disegna();
 
 /* --------------------------------------------------------------
-   Dati veri, prodotti da raccogli.py. Se il file non c'e' o non si
-   legge, la pagina lo dichiara: nessun dato inventato di ripiego.
+   Dati veri. Se sito/eventi.json esiste (prodotto da raccogli.py)
+   sostituisce i dati dimostrativi. Se non c'e', la pagina resta
+   utilizzabile con la demo: un prototipo non deve mai mostrare
+   una schermata bianca.
    -------------------------------------------------------------- */
 async function caricaDatiVeri(){
   try{
@@ -669,7 +657,6 @@ async function caricaDatiVeri(){
       note: e.note || null
     }));
 
-    datiCaricati = true;
     costruisciFiltri();
     disegna();
 
@@ -681,8 +668,7 @@ async function caricaDatiVeri(){
       q.style.color = "#5fd996";
     }
   }catch(err){
-    console.error("eventi.json non caricato:", err);
-    disegna();
+    console.warn("eventi.json non caricato, resto sui dati dimostrativi:", err);
   }
 }
 caricaDatiVeri();
