@@ -9,12 +9,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stile.css">
 <style>
+  /* La foto apre la pagina come sulla home: piu' bassa, perche' qui
+     quello che conta e' l'elenco che arriva subito sotto. */
+  .eroe-calendario{position:relative;min-height:min(42vh,340px);display:flex;
+    align-items:flex-end;overflow:hidden;border-bottom:var(--bordo)}
+  .eroe-calendario .foto{position:absolute;inset:0;
+    background:var(--asfalto) url('sfondo-secondario.jpg') center 45% / cover no-repeat}
+  .eroe-calendario .velo{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(21,24,28,.38) 0%,rgba(21,24,28,.6) 50%,var(--asfalto) 100%)}
+  .eroe-calendario .dentro{position:relative;padding:30px 0 34px;width:100%}
+  .eroe-calendario h1{font-size:clamp(34px,5.4vw,62px);max-width:14ch;margin-top:12px}
+  .eroe-calendario .testo-lungo{margin-top:14px;color:rgba(232,233,230,.84);max-width:46ch}
+
   .intro-calendario{padding:52px 0 30px}
   .intro-calendario h1{font-size:clamp(38px,6vw,72px);max-width:14ch;margin-top:14px}
   .intro-calendario .testo-lungo{margin-top:16px}
 
   .comandi{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;
-    padding:22px 0;border-top:var(--bordo);border-bottom:var(--bordo)}
+    margin-top:34px;padding:22px 0;
+    border-top:var(--bordo);border-bottom:var(--bordo)}
   .campo{display:flex;flex-direction:column;gap:7px}
   .campo label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;
     text-transform:uppercase;color:var(--cemento-basso)}
@@ -150,19 +163,24 @@
       <a href="index.html">Home</a>
       <a href="calendario.html" aria-current="page">Calendario</a>
       <a href="servizi.html">Servizi</a>
+      <a href="mercatino.html">Mercatino</a>
       <a href="ricambi.html">Ricambi</a>
     </nav>
   </div>
 </header>
-<div class="settori"><span></span><span class="acceso"></span><span></span><span></span></div>
+<div class="settori"><span></span><span class="acceso"></span><span></span><span></span><span></span></div>
 
-<main class="wrap">
-
-  <section class="intro-calendario">
+<section class="eroe-calendario">
+  <div class="foto"></div>
+  <div class="velo"></div>
+  <div class="wrap dentro">
     <div class="occhiello">Calendario</div>
     <h1>Tutte le date,<br>un elenco solo.</h1>
     <p class="testo-lungo">Clicca una data per vedere prezzo, disponibilità e come prenotare.</p>
-  </section>
+  </div>
+</section>
+
+<main class="wrap">
 
 <section class="comandi">
     <div class="campo">
@@ -186,8 +204,12 @@
       </select>
     </div>
     <div class="campo">
-      <label>Livello</label>
-      <div class="gruppi" id="f-livelli"></div>
+      <label for="f-paese">Nazione</label>
+      <select id="f-paese"><option value="">Tutte</option></select>
+    </div>
+    <div class="campo">
+      <label>Giorni della settimana</label>
+      <div class="gruppi" id="f-giorni"></div>
     </div>
     <button class="azzera" id="azzera">Azzera filtri</button>
   </section>
@@ -235,38 +257,22 @@
 
 <script>
 
-let EVENTI = [
-  {circuito:"Misano World Circuit", paese:"IT", data:"2026-09-04", org:"Trackday Italia", prezzo:250, posti:14, tot:60, livelli:["Avanzato","Intermedio"]},
-  {circuito:"Autodromo di Magione", paese:"IT", data:"2026-09-06", org:"Umbria Motor Events", prezzo:130, posti:31, tot:45, livelli:["Base","Intermedio"]},
-  {circuito:"Mugello Circuit", paese:"IT", data:"2026-09-11", org:"Toscana Racing", prezzo:320, posti:3, tot:55, livelli:["Avanzato"]},
-  {circuito:"Cremona Circuit", paese:"IT", data:"2026-09-14", org:"Nord Trackdays", prezzo:145, posti:22, tot:50, livelli:["Base","Intermedio"]},
-  {circuito:"Automotodrom Grobnik", paese:"HR", data:"2026-09-18", org:"Adriatic Track", prezzo:180, posti:26, tot:60, livelli:["Intermedio","Avanzato"]},
-  {circuito:"Autodromo di Franciacorta", paese:"IT", data:"2026-09-21", org:"Nord Trackdays", prezzo:120, posti:38, tot:48, livelli:["Base"]},
-  {circuito:"Autodromo di Vallelunga", paese:"IT", data:"2026-09-25", org:"Lazio Track Events", prezzo:210, posti:11, tot:55, livelli:["Intermedio","Avanzato"]},
-  {circuito:"Misano World Circuit", paese:"IT", data:"2026-09-29", org:"Riviera Trackdays", prezzo:265, posti:0, tot:60, livelli:["Avanzato"]},
-  {circuito:"Autodromo di Adria", paese:"IT", data:"2026-10-02", org:"Delta Racing Days", prezzo:135, posti:29, tot:45, livelli:["Base","Intermedio"]},
-  {circuito:"Autodromo di Varano", paese:"IT", data:"2026-10-05", org:"Emilia Track", prezzo:125, posti:19, tot:40, livelli:["Base"]},
-  {circuito:"Red Bull Ring", paese:"AT", data:"2026-10-09", org:"Alpen Trackdays", prezzo:390, posti:8, tot:70, livelli:["Avanzato"]},
-  {circuito:"Autodrom Most", paese:"CZ", data:"2026-10-12", org:"Bohemia Track", prezzo:160, posti:34, tot:65, livelli:["Intermedio"]},
-  {circuito:"Autodromo di Magione", paese:"IT", data:"2026-10-16", org:"Trackday Italia", prezzo:135, posti:25, tot:45, livelli:["Base","Intermedio","Avanzato"]},
-  {circuito:"Mugello Circuit", paese:"IT", data:"2026-10-20", org:"Toscana Racing", prezzo:340, posti:6, tot:55, livelli:["Avanzato"]},
-  {circuito:"Automotodrom Grobnik", paese:"HR", data:"2026-10-24", org:"Adriatic Track", prezzo:175, posti:41, tot:60, livelli:["Base","Intermedio"]},
-  {circuito:"Cremona Circuit", paese:"IT", data:"2026-10-28", org:"Nord Trackdays", prezzo:150, posti:2, tot:50, livelli:["Intermedio"]},
-  {circuito:"Circuit de Barcelona", paese:"ES", data:"2026-11-04", org:"Iberia Trackdays", prezzo:295, posti:23, tot:80, livelli:["Intermedio","Avanzato"]},
-  {circuito:"Autodromo di Vallelunga", paese:"IT", data:"2026-11-08", org:"Lazio Track Events", prezzo:195, posti:17, tot:55, livelli:["Base","Intermedio"]},
-  {circuito:"Circuito de Almería", paese:"ES", data:"2026-11-14", org:"Sur Racing", prezzo:165, posti:36, tot:50, livelli:["Base","Intermedio"]},
-  {circuito:"Misano World Circuit", paese:"IT", data:"2026-11-18", org:"Riviera Trackdays", prezzo:240, posti:9, tot:60, livelli:["Avanzato"]},
-  {circuito:"Circuito de Jerez", paese:"ES", data:"2026-11-22", org:"Sur Racing", prezzo:230, posti:44, tot:75, livelli:["Intermedio","Avanzato"]},
-  {circuito:"Autodromo di Adria", paese:"IT", data:"2026-11-27", org:"Delta Racing Days", prezzo:115, posti:33, tot:45, livelli:["Base"]},
-  {circuito:"Circuito de Almería", paese:"ES", data:"2026-12-05", org:"Iberia Trackdays", prezzo:180, posti:28, tot:50, livelli:["Intermedio"]},
-  {circuito:"Circuito de Jerez", paese:"ES", data:"2026-12-12", org:"Sur Racing", prezzo:245, posti:52, tot:75, livelli:["Base","Intermedio","Avanzato"]},
-];
+/* I dati veri arrivano da eventi.json, prodotto da raccogli.py.
+   Qui non c'e' nessun evento di esempio: una data finta che sembra vera
+   e' peggio di una pagina vuota, perche' chi legge ci crede. Se il file
+   non c'e', la pagina lo dice e basta. */
+let EVENTI = [];
+let CARICATO = false;
 
 const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno",
   "luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const GIORNI = ["dom","lun","mar","mer","gio","ven","sab"];
 const GIORNI_INTERI = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
-const LIVELLI = ["Base","Intermedio","Avanzato"];
+const NOMI_PAESI = {IT:"Italia", DE:"Germania", ES:"Spagna", FR:"Francia",
+  AT:"Austria", CH:"Svizzera", HR:"Croazia", SI:"Slovenia", CZ:"Rep. Ceca",
+  SK:"Slovacchia", HU:"Ungheria", NL:"Olanda", BE:"Belgio", PT:"Portogallo",
+  PL:"Polonia", GB:"Regno Unito"};
+const nomePaese = c => NOMI_PAESI[c] || c;
 
 // contatti e prezzi box per organizzatore, caricati da organizzatori.json
 // (vuoto finche' i dati veri non arrivano: la demo non mostra dettagli
@@ -287,7 +293,7 @@ function bandieraPaese(codice){
     .join("");
 }
 
-const stato = {cerca:"", circuito:"", mese:"", ordine:"data", livelli:new Set()};
+const stato = {cerca:"", circuito:"", mese:"", paese:"", ordine:"data", giorni:new Set()};
 
 const $ = s => document.querySelector(s);
 const lista = $("#lista");
@@ -300,6 +306,13 @@ $("#f-mese").innerHTML = '<option value="">Tutti</option>';
   const o=document.createElement("option"); o.value=c; o.textContent=c;
   $("#f-circuito").appendChild(o);
 });
+$("#f-paese").innerHTML = '<option value="">Tutte</option>';
+[...new Set(EVENTI.map(e=>e.paese))].filter(Boolean)
+  .sort((a,b)=>nomePaese(a).localeCompare(nomePaese(b))).forEach(c=>{
+  const o=document.createElement("option"); o.value=c;
+  o.textContent = bandieraPaese(c)+" "+nomePaese(c);
+  $("#f-paese").appendChild(o);
+});
 [...new Set(EVENTI.map(e=>e.data.slice(0,7)))].sort().forEach(m=>{
   const o=document.createElement("option"); o.value=m;
   const [a,ms]=m.split("-");
@@ -309,26 +322,31 @@ $("#f-mese").innerHTML = '<option value="">Tutti</option>';
 }
 costruisciFiltri();
 
-LIVELLI.forEach(l=>{
+/* I giorni partono da lunedi' perche' una settimana in pista si legge
+   cosi', non dalla domenica. Il valore e' l'indice di getDay(). */
+[1,2,3,4,5,6,0].forEach(g=>{
   const b=document.createElement("button");
-  b.className="chip"; b.type="button"; b.textContent=l;
+  b.className="chip"; b.type="button"; b.textContent=GIORNI[g];
   b.setAttribute("aria-pressed","false");
   b.onclick=()=>{
-    if(stato.livelli.has(l)){stato.livelli.delete(l);b.setAttribute("aria-pressed","false");}
-    else{stato.livelli.add(l);b.setAttribute("aria-pressed","true");}
+    if(stato.giorni.has(g)){stato.giorni.delete(g);b.setAttribute("aria-pressed","false");}
+    else{stato.giorni.add(g);b.setAttribute("aria-pressed","true");}
     disegna();
   };
-  $("#f-livelli").appendChild(b);
+  $("#f-giorni").appendChild(b);
 });
 
 /* --- eventi interfaccia --- */
 $("#f-cerca").oninput = e => {stato.cerca=e.target.value.toLowerCase(); disegna();};
 $("#f-circuito").onchange = e => {stato.circuito=e.target.value; disegna();};
 $("#f-mese").onchange = e => {stato.mese=e.target.value; disegna();};
+$("#f-paese").onchange = e => {stato.paese=e.target.value; disegna();};
 $("#f-ordine").onchange = e => {stato.ordine=e.target.value; disegna();};
 $("#azzera").onclick = () => {
-  stato.cerca=""; stato.circuito=""; stato.mese=""; stato.ordine="data"; stato.livelli.clear();
-  $("#f-cerca").value=""; $("#f-circuito").value=""; $("#f-mese").value=""; $("#f-ordine").value="data";
+  stato.cerca=""; stato.circuito=""; stato.mese=""; stato.paese="";
+  stato.ordine="data"; stato.giorni.clear();
+  $("#f-cerca").value=""; $("#f-circuito").value=""; $("#f-mese").value="";
+  $("#f-paese").value=""; $("#f-ordine").value="data";
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
   disegna();
 };
@@ -337,7 +355,15 @@ function filtra(){
   return EVENTI.filter(e=>{
     if(stato.circuito && e.circuito!==stato.circuito) return false;
     if(stato.mese && !e.data.startsWith(stato.mese)) return false;
-    if(stato.livelli.size && ![...stato.livelli].some(l=>e.livelli.includes(l))) return false;
+    if(stato.paese && e.paese!==stato.paese) return false;
+    if(stato.giorni.size){
+      /* Un pacchetto di piu' giorni passa se almeno uno dei suoi giorni
+         cade in un giorno scelto: chi cerca il sabato vuole vedere anche
+         il ven-sab-dom. */
+      const suoi = (elencoGiorniEvento(e) || [new Date(e.data+"T12:00:00")])
+        .map(d => d.getDay());
+      if (!suoi.some(g => stato.giorni.has(g))) return false;
+    }
     if(stato.cerca){
       const testo = (e.circuito+" "+e.org).toLowerCase();
       if(!testo.includes(stato.cerca)) return false;
@@ -397,8 +423,13 @@ function disegna(){
   lista.innerHTML = "";
 
   if(!dati.length){
-    lista.innerHTML = `<div class="vuoto"><b>Nessuna data trovata</b>
-      <p>Allarga i filtri o azzerali per rivedere tutto il calendario.</p></div>`;
+    lista.innerHTML = CARICATO
+      ? `<div class="vuoto"><b>Nessuna data trovata</b>
+         <p>Allarga i filtri o azzerali per rivedere tutto il calendario.</p></div>`
+      : `<div class="vuoto"><b>Calendario non caricato</b>
+         <p>Il file <code>eventi.json</code> non e' raggiungibile. Lancia
+            <code>python3 raccogli.py</code> per produrlo, poi ricarica
+            questa pagina.</p></div>`;
   }
 
   dati.forEach((e,i)=>{
@@ -620,17 +651,17 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape") chiudiDett
 disegna();
 
 /* --------------------------------------------------------------
-   Dati veri. Se sito/eventi.json esiste (prodotto da raccogli.py)
-   sostituisce i dati dimostrativi. Se non c'e', la pagina resta
-   utilizzabile con la demo: un prototipo non deve mai mostrare
-   una schermata bianca.
+   Caricamento dei dati veri da eventi.json (prodotto da raccogli.py).
+   Se il file manca la pagina lo dice e resta vuota: non c'e' nessuna
+   demo di riserva da mostrare al suo posto.
    -------------------------------------------------------------- */
 async function caricaDatiVeri(){
   try{
     const rEventi = await fetch("eventi.json", {cache:"no-store"});
-    if(!rEventi.ok) return;
+    if(!rEventi.ok) throw new Error("eventi.json risponde " + rEventi.status);
     const pacchetto = await rEventi.json();
-    if(!pacchetto.eventi || !pacchetto.eventi.length) return;
+    if(!pacchetto.eventi || !pacchetto.eventi.length)
+      throw new Error("eventi.json e' vuoto");
 
     // organizzatori.json e' facoltativo: se manca o non carica, il
     // dettaglio evento resta comunque utilizzabile, solo senza contatti
@@ -657,6 +688,7 @@ async function caricaDatiVeri(){
       note: e.note || null
     }));
 
+    CARICATO = true;
     costruisciFiltri();
     disegna();
 
@@ -668,7 +700,8 @@ async function caricaDatiVeri(){
       q.style.color = "#5fd996";
     }
   }catch(err){
-    console.warn("eventi.json non caricato, resto sui dati dimostrativi:", err);
+    console.warn("eventi.json non caricato:", err);
+    disegna();   // ridisegna per mostrare il messaggio, non una lista vuota muta
   }
 }
 caricaDatiVeri();
