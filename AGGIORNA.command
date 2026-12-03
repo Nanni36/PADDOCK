@@ -38,7 +38,7 @@ if curl -sfL "https://github.com/$REPO/archive/refs/heads/main.tar.gz" \
     SORGENTE="$TEMP/PADDOCK-main"
     mkdir -p "$CARTELLA/dati" "$CARTELLA/docs"
 
-    for f in core.py adattatori.py raccogli.py LEGGIMI.md; do
+    for f in core.py adattatori.py raccogli.py ricambi.py LEGGIMI.md RICAMBI.md; do
         [ -f "$SORGENTE/$f" ] && cp "$SORGENTE/$f" "$CARTELLA/$f"
     done
     [ -f "$SORGENTE/dati/circuiti.json" ] && cp "$SORGENTE/dati/circuiti.json" "$CARTELLA/dati/"
