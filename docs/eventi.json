@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-01T20:18:29",
+  "aggiornato": "2026-12-03T01:28:41",
   "totale": 112,
   "eventi": [
     {
@@ -347,7 +347,7 @@
       "prezzo": 957.73,
       "posti_liberi": null,
       "posti_totali": null,
-      "disponibilita": "disponibile",
+      "disponibilita": "esaurimento",
       "livelli": [],
       "url_iscrizione": "https://www.speer-racing.de/en/",
       "note": "Barcelona 1 — Posto box 180€",
