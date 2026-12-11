@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-10T17:37:01",
+  "aggiornato": "2026-12-11T18:57:28",
   "totale": 120,
   "eventi": [
     {
@@ -350,7 +350,7 @@
       "disponibilita": "esaurimento",
       "livelli": [],
       "url_iscrizione": "https://www.speer-racing.de/en/",
-      "note": "Barcelona 1 — Posto box 180€",
+      "note": "Barcelona 1 — Posto box 210€",
       "giorni": 3,
       "data_fine": "2027-03-28"
     },
@@ -382,7 +382,7 @@
       "disponibilita": "esaurimento",
       "livelli": [],
       "url_iscrizione": "https://www.speer-racing.de/en/",
-      "note": "Barcelona 1 - compact — Posto box 120€",
+      "note": "Barcelona 1 - compact — Posto box 140€",
       "giorni": 2,
       "data_fine": "2027-03-28"
     },
@@ -878,7 +878,7 @@
       "disponibilita": "disponibile",
       "livelli": [],
       "url_iscrizione": "https://www.speer-racing.de/en/",
-      "note": "Hockenheim — Posto box 60€",
+      "note": "Hockenheim with RegioCup — Posto box 60€",
       "giorni": 2,
       "data_fine": "2027-05-23"
     },
@@ -1742,7 +1742,7 @@
       "disponibilita": "disponibile",
       "livelli": [],
       "url_iscrizione": "https://www.speer-racing.de/en/",
-      "note": "Barcelona 2 — Posto box 180€",
+      "note": "Barcelona 2 — Posto box 210€",
       "giorni": 3,
       "data_fine": "2027-10-03"
     },
@@ -1758,7 +1758,7 @@
       "disponibilita": "disponibile",
       "livelli": [],
       "url_iscrizione": "https://www.speer-racing.de/en/",
-      "note": "Barcelona 2 - compact — Posto box 120€",
+      "note": "Barcelona 2 - compact — Posto box 140€",
       "giorni": 2,
       "data_fine": "2027-10-03"
     },
@@ -1915,10 +1915,10 @@
       "prezzo": 1599.0,
       "posti_liberi": null,
       "posti_totali": null,
-      "disponibilita": "disponibile",
+      "disponibilita": "esaurito",
       "livelli": [],
       "url_iscrizione": "https://www.speer-racing.de/en/",
-      "note": "Nürburgring Flatrate 2027",
+      "note": "Nürburgring Flatrate 2027 — Posto box 180€",
       "giorni": 1,
       "data_fine": null
     }
