@@ -1,6 +1,6 @@
 {
-  "aggiornato": "2026-12-20T08:59:48",
-  "totale": 65,
+  "aggiornato": "2026-12-21T09:59:45",
+  "totale": 72,
   "eventi": [
     {
       "circuito": "Circuito de Cartagena",
@@ -145,6 +145,22 @@
       "note": "Edizione: Cartagena II",
       "giorni": 3,
       "data_fine": "2027-02-28"
+    },
+    {
+      "circuito": "Misano World Circuit",
+      "data": "2027-03-11",
+      "organizzatore": "Gasss",
+      "fonte_url": "https://www.gasss.eu/it/eventi/",
+      "paese": "IT",
+      "prezzo": null,
+      "posti_liberi": null,
+      "posti_totali": null,
+      "disponibilita": null,
+      "livelli": [],
+      "url_iscrizione": "https://www.gasss.eu/it/event/misano-11-13-03-2027/",
+      "note": null,
+      "giorni": 3,
+      "data_fine": "2027-03-13"
     },
     {
       "circuito": "Circuit de Calafat",
@@ -307,6 +323,22 @@
       "data_fine": null
     },
     {
+      "circuito": "Cremona Circuit",
+      "data": "2027-04-02",
+      "organizzatore": "Gasss",
+      "fonte_url": "https://www.gasss.eu/it/eventi/",
+      "paese": "IT",
+      "prezzo": null,
+      "posti_liberi": null,
+      "posti_totali": null,
+      "disponibilita": null,
+      "livelli": [],
+      "url_iscrizione": "https://www.gasss.eu/it/event/cremona-02-04-04-2027/",
+      "note": null,
+      "giorni": 3,
+      "data_fine": "2027-04-04"
+    },
+    {
       "circuito": "Circuito de Portimao",
       "data": "2027-04-03",
       "organizzatore": "Rehm Race Days",
@@ -321,6 +353,22 @@
       "note": "Edizione: Portimao I",
       "giorni": 3,
       "data_fine": "2027-04-05"
+    },
+    {
+      "circuito": "Mugello Circuit",
+      "data": "2027-04-16",
+      "organizzatore": "Gasss",
+      "fonte_url": "https://www.gasss.eu/it/eventi/",
+      "paese": "IT",
+      "prezzo": null,
+      "posti_liberi": null,
+      "posti_totali": null,
+      "disponibilita": null,
+      "livelli": [],
+      "url_iscrizione": "https://www.gasss.eu/it/event/mugello-16-18-04-2027/",
+      "note": null,
+      "giorni": 3,
+      "data_fine": "2027-04-18"
     },
     {
       "circuito": "Hockenheimring",
@@ -395,7 +443,7 @@
       "prezzo": 243.04,
       "posti_liberi": null,
       "posti_totali": null,
-      "disponibilita": "disponibile",
+      "disponibilita": "esaurimento",
       "livelli": [],
       "url_iscrizione": "https://www.speer-racing.de/en/",
       "note": "Anneau du Rhin — Posto box 40€",
@@ -449,6 +497,22 @@
       "note": "Most - compact — Posto box 90€",
       "giorni": 2,
       "data_fine": "2027-05-09"
+    },
+    {
+      "circuito": "Pannonia Ring",
+      "data": "2027-05-14",
+      "organizzatore": "Gasss",
+      "fonte_url": "https://www.gasss.eu/it/eventi/",
+      "paese": "HU",
+      "prezzo": null,
+      "posti_liberi": null,
+      "posti_totali": null,
+      "disponibilita": null,
+      "livelli": [],
+      "url_iscrizione": "https://www.gasss.eu/it/event/pannonia-ring-14-16-05-2027/",
+      "note": null,
+      "giorni": 3,
+      "data_fine": "2027-05-16"
     },
     {
       "circuito": "Automotodrom Grobnik",
@@ -691,6 +755,22 @@
       "data_fine": null
     },
     {
+      "circuito": "Masaryk Circuit",
+      "data": "2027-07-09",
+      "organizzatore": "Gasss",
+      "fonte_url": "https://www.gasss.eu/it/eventi/",
+      "paese": "CZ",
+      "prezzo": null,
+      "posti_liberi": null,
+      "posti_totali": null,
+      "disponibilita": null,
+      "livelli": [],
+      "url_iscrizione": "https://www.gasss.eu/it/event/brno-09-11-07-2027/",
+      "note": null,
+      "giorni": 3,
+      "data_fine": "2027-07-11"
+    },
+    {
       "circuito": "Nurburgring",
       "data": "2027-07-19",
       "organizzatore": "Speer Racing",
@@ -867,6 +947,22 @@
       "data_fine": null
     },
     {
+      "circuito": "Cremona Circuit",
+      "data": "2027-09-04",
+      "organizzatore": "Gasss",
+      "fonte_url": "https://www.gasss.eu/it/eventi/",
+      "paese": "IT",
+      "prezzo": null,
+      "posti_liberi": null,
+      "posti_totali": null,
+      "disponibilita": null,
+      "livelli": [],
+      "url_iscrizione": "https://www.gasss.eu/it/event/cremona-04-06-09-2027/",
+      "note": null,
+      "giorni": 3,
+      "data_fine": "2027-09-06"
+    },
+    {
       "circuito": "Mugello Circuit",
       "data": "2027-09-10",
       "organizzatore": "Speer Racing",
@@ -993,6 +1089,22 @@
       "note": "Anneau du Rhin — Posto box 40€",
       "giorni": 1,
       "data_fine": null
+    },
+    {
+      "circuito": "Cremona Circuit",
+      "data": "2027-10-20",
+      "organizzatore": "Gasss",
+      "fonte_url": "https://www.gasss.eu/it/eventi/",
+      "paese": "IT",
+      "prezzo": null,
+      "posti_liberi": null,
+      "posti_totali": null,
+      "disponibilita": null,
+      "livelli": [],
+      "url_iscrizione": "https://www.gasss.eu/it/event/cremona-20-22-10-2027/",
+      "note": null,
+      "giorni": 3,
+      "data_fine": "2027-10-22"
     },
     {
       "circuito": "Anneau du Rhin",
