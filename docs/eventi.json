@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-28T10:45:33",
+  "aggiornato": "2026-12-29T10:21:33",
   "totale": 147,
   "eventi": [
     {
@@ -24,7 +24,7 @@
       "organizzatore": "Speer Racing",
       "fonte_url": "https://www.speer-racing.de/en/",
       "paese": "ES",
-      "prezzo": 787.48,
+      "prezzo": 811.1,
       "posti_liberi": null,
       "posti_totali": null,
       "disponibilita": "esaurimento",
@@ -40,7 +40,7 @@
       "organizzatore": "Speer Racing",
       "fonte_url": "https://www.speer-racing.de/en/",
       "paese": "ES",
-      "prezzo": 568.22,
+      "prezzo": 585.25,
       "posti_liberi": null,
       "posti_totali": null,
       "disponibilita": "disponibile",
@@ -2347,7 +2347,7 @@
       "prezzo": 1599.0,
       "posti_liberi": null,
       "posti_totali": null,
-      "disponibilita": "disponibile",
+      "disponibilita": "esaurimento",
       "livelli": [],
       "url_iscrizione": "https://www.speer-racing.de/en/",
       "note": "Nürburgring Flatrate 2027 — Posto box 180€",
