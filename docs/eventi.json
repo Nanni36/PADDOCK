@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-29T10:21:33",
+  "aggiornato": "2026-12-30T10:13:20",
   "totale": 147,
   "eventi": [
     {
@@ -763,7 +763,7 @@
       "prezzo": 488.94,
       "posti_liberi": null,
       "posti_totali": null,
-      "disponibilita": "disponibile",
+      "disponibilita": "esaurimento",
       "livelli": [],
       "url_iscrizione": "https://www.speer-racing.de/en/",
       "note": "Anneau du Rhin - 2 days — Posto box 80€",
