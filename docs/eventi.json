@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-30T10:13:20",
+  "aggiornato": "2026-12-31T10:04:52",
   "totale": 147,
   "eventi": [
     {
@@ -43,7 +43,7 @@
       "prezzo": 585.25,
       "posti_liberi": null,
       "posti_totali": null,
-      "disponibilita": "disponibile",
+      "disponibilita": "esaurimento",
       "livelli": [],
       "url_iscrizione": "https://www.speer-racing.de/en/",
       "note": "Valencia 1 - compact — Posto box 70€",
